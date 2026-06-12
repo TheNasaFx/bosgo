@@ -3,12 +3,12 @@ import { ArrowRight, Gauge, GraduationCap, MapPin, Plane, Sparkles } from "lucid
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { HeroSearch } from "@/components/home/HeroSearch";
+import { HeroDemo } from "@/components/home/HeroDemo";
 import { Countdown } from "@/components/ui/Countdown";
 import { TaskCard } from "@/components/home/TaskCard";
 import { FieldCard } from "@/components/field/FieldCard";
 import { UniversityCard } from "@/components/university/UniversityCard";
 import { fields, site, stats, universities } from "@/data";
-import { SCORE_MAX, SCORE_MIN } from "@/data/config";
 import { groupDigits } from "@/lib/utils";
 
 const tasks = [
@@ -63,57 +63,50 @@ export default function HomePage() {
             <path d="M52 52 148 148M148 52 52 148" strokeOpacity="0.6" />
           </svg>
         </div>
-        <Container className="relative py-16 sm:py-20 lg:py-24">
-          <div className="max-w-2xl">
-            <p className="inline-flex items-center gap-2 rounded-pill bg-white/12 px-3 py-1 text-xs font-medium text-white ring-1 ring-white/15">
-              <Sparkles className="h-3.5 w-3.5 text-altan" aria-hidden="true" />
-              ЭЕШ-ийн дараах сонголтын заавар
-            </p>
-            <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
-              Оноогоо мэдсэн бол, сургуулиа олно.
-            </h1>
-            <p className="mt-4 text-lg text-white/85">
-              ЭЕШ-ийн оноогоороо аль их сургууль, ямар мэргэжилд тэнцэхээ хэдхэн секундэд хараарай.
-              Үнэгүй, бодитой, шударга мэдээлэл.
-            </p>
+        <Container className="relative py-14 sm:py-20 lg:py-24">
+          <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
+            {/* Left — message */}
+            <div>
+              <p className="inline-flex items-center gap-2 rounded-pill bg-white/12 px-3 py-1 text-xs font-medium text-white ring-1 ring-white/15">
+                <Sparkles className="h-3.5 w-3.5 text-altan" aria-hidden="true" />
+                ЭЕШ-ийн дараах сонголтын заавар
+              </p>
+              <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+                Оноогоо мэдсэн бол, сургуулиа олно.
+              </h1>
+              <p className="mt-4 max-w-xl text-lg text-white/85">
+                ЭЕШ-ийн оноогоороо аль их сургууль, ямар мэргэжилд тэнцэхээ хэдхэн секундэд
+                хараарай. Үнэгүй, бодитой, шударга мэдээлэл.
+              </p>
 
-            <div className="mt-7 max-w-lg">
-              <HeroSearch />
-            </div>
-            <div className="mt-4 flex flex-wrap items-center gap-3">
-              <Link
-                href="/scores"
-                className="inline-flex items-center gap-2 rounded-pill bg-altan px-5 py-3 font-semibold text-ink shadow-lift transition hover:brightness-105"
-              >
-                <Gauge className="h-5 w-5" aria-hidden="true" />
-                Оноогоо шалгах
-              </Link>
-              <Link
-                href="/universities"
-                className="inline-flex items-center gap-2 rounded-pill bg-white/10 px-5 py-3 font-semibold text-white ring-1 ring-white/25 transition hover:bg-white/15"
-              >
-                Сургуулиудыг үзэх
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </div>
-          </div>
+              <div className="mt-7 max-w-lg">
+                <HeroSearch />
+              </div>
+              <div className="mt-4 flex flex-wrap items-center gap-3">
+                <Link
+                  href="/scores"
+                  className="inline-flex items-center gap-2 rounded-pill bg-altan px-5 py-3 font-semibold text-ink shadow-lift transition hover:brightness-105"
+                >
+                  <Gauge className="h-5 w-5" aria-hidden="true" />
+                  Оноогоо шалгах
+                </Link>
+                <Link
+                  href="/universities"
+                  className="inline-flex items-center gap-2 rounded-pill bg-white/10 px-5 py-3 font-semibold text-white ring-1 ring-white/25 transition hover:bg-white/15"
+                >
+                  Сургуулиудыг үзэх
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
 
-          {/* Countdown + signature horizon */}
-          <div className="mt-12 flex flex-col gap-8 border-t border-white/15 pt-8 sm:flex-row sm:items-end sm:justify-between">
-            <Countdown targetISO={site.examDateISO} />
-            <div className="w-full max-w-md">
-              <div className="relative h-px w-full bg-white/25">
-                <span className="horizon-glow absolute inset-x-0 -top-px h-0.5" aria-hidden="true" />
-                <span
-                  className="absolute top-1/2 left-[58%] h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-altan ring-4 ring-altan/25"
-                  aria-hidden="true"
-                />
+              <div className="mt-8 border-t border-white/15 pt-6">
+                <Countdown targetISO={site.examDateISO} />
               </div>
-              <div className="nums mt-2 flex justify-between text-xs text-white/60">
-                <span>{SCORE_MIN}</span>
-                <span className="text-white/80">босго оноо</span>
-                <span>{SCORE_MAX}</span>
-              </div>
+            </div>
+
+            {/* Right — product preview */}
+            <div className="flex justify-center lg:justify-end">
+              <HeroDemo />
             </div>
           </div>
         </Container>
@@ -198,16 +191,26 @@ export default function HomePage() {
 
       {/* CTA to matcher */}
       <Container className="py-14 sm:py-16">
-        <div className="overflow-hidden rounded-card bg-night px-6 py-12 text-center sm:px-12">
-          <h2 className="mx-auto max-w-xl text-2xl font-extrabold text-white sm:text-3xl">
+        <div className="relative overflow-hidden rounded-card bg-night px-6 py-12 text-center sm:px-12">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-16 -left-12 text-white/[0.06]"
+          >
+            <svg width="240" height="240" viewBox="0 0 200 200" fill="none" stroke="currentColor" strokeWidth="1.5">
+              <path d="M100 2 198 100 100 198 2 100Z" />
+              <path d="M100 50 150 100 100 150 50 100Z" />
+              <path d="M100 2V198M2 100H198" />
+            </svg>
+          </div>
+          <h2 className="relative mx-auto max-w-xl text-2xl font-extrabold text-white sm:text-3xl">
             Оноогоо оруулаад, тэнцэх сургуулиа яг одоо олоорой.
           </h2>
-          <p className="mx-auto mt-3 max-w-lg text-sky-deep/80">
+          <p className="relative mx-auto mt-3 max-w-lg text-sky-deep/80">
             Сонгосон хичээлийнхээ оноог бичихэд л таны тэнцэх боломжтой бүх мэргэжил харагдана.
           </p>
           <Link
             href="/scores"
-            className="mt-6 inline-flex items-center gap-2 rounded-pill bg-altan px-6 py-3 font-semibold text-ink shadow-lift transition hover:brightness-105"
+            className="relative mt-6 inline-flex items-center gap-2 rounded-pill bg-altan px-6 py-3 font-semibold text-ink shadow-lift transition hover:brightness-105"
           >
             <Gauge className="h-5 w-5" aria-hidden="true" />
             Оноогоо шалгах

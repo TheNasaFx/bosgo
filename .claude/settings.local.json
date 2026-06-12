@@ -27,7 +27,11 @@
       "PowerShell(Get-Process node -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue; Start-Sleep -Seconds 1; \"node processes after stop: $\\(\\(Get-Process node -ErrorAction SilentlyContinue | Measure-Object\\).Count\\)\")",
       "Bash(git commit -q -m 'PHASE 3-5: all pages, score matcher, SEO, README *)",
       "PowerShell(Remove-Item public\\\\file.svg, public\\\\globe.svg, public\\\\next.svg, public\\\\vercel.svg, public\\\\window.svg -Force; \"remaining in public: $\\(\\(Get-ChildItem public -ErrorAction SilentlyContinue | Measure-Object\\).Count\\)\")",
-      "Bash(git commit -q -m 'design: fix card footer overflow, strengthen signature scale, hero motif *)"
+      "Bash(git commit -q -m 'design: fix card footer overflow, strengthen signature scale, hero motif *)",
+      "PowerShell(Get-Process node -ErrorAction SilentlyContinue)",
+      "PowerShell(Stop-Process -Force -ErrorAction SilentlyContinue)",
+      "PowerShell(\"node stopped\")",
+      "Bash(git commit -q -m 'design: product-demonstrating hero with sample matcher preview *)"
     ]
   }
 }
