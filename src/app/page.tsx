@@ -49,8 +49,21 @@ export default function HomePage() {
   return (
     <>
       {/* Hero — хөх тэнгэр */}
-      <section className="bg-tengri-sky text-white">
-        <Container className="py-16 sm:py-20 lg:py-24">
+      <section className="relative overflow-hidden bg-tengri-sky text-white">
+        {/* Lattice-diamond motif — the logo glyph, enlarged once as the hero flourish */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-20 -right-24 hidden text-white/[0.07] lg:block"
+        >
+          <svg width="560" height="560" viewBox="0 0 200 200" fill="none" stroke="currentColor" strokeWidth="1">
+            <path d="M100 2 198 100 100 198 2 100Z" />
+            <path d="M100 38 162 100 100 162 38 100Z" />
+            <path d="M100 70 130 100 100 130 70 100Z" />
+            <path d="M100 2V198M2 100H198" />
+            <path d="M52 52 148 148M148 52 52 148" strokeOpacity="0.6" />
+          </svg>
+        </div>
+        <Container className="relative py-16 sm:py-20 lg:py-24">
           <div className="max-w-2xl">
             <p className="inline-flex items-center gap-2 rounded-pill bg-white/12 px-3 py-1 text-xs font-medium text-white ring-1 ring-white/15">
               <Sparkles className="h-3.5 w-3.5 text-altan" aria-hidden="true" />

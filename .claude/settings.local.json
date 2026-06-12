@@ -26,7 +26,8 @@
       "Bash(curl -s http://localhost:3137/scores/)",
       "PowerShell(Get-Process node -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue; Start-Sleep -Seconds 1; \"node processes after stop: $\\(\\(Get-Process node -ErrorAction SilentlyContinue | Measure-Object\\).Count\\)\")",
       "Bash(git commit -q -m 'PHASE 3-5: all pages, score matcher, SEO, README *)",
-      "PowerShell(Remove-Item public\\\\file.svg, public\\\\globe.svg, public\\\\next.svg, public\\\\vercel.svg, public\\\\window.svg -Force; \"remaining in public: $\\(\\(Get-ChildItem public -ErrorAction SilentlyContinue | Measure-Object\\).Count\\)\")"
+      "PowerShell(Remove-Item public\\\\file.svg, public\\\\globe.svg, public\\\\next.svg, public\\\\vercel.svg, public\\\\window.svg -Force; \"remaining in public: $\\(\\(Get-ChildItem public -ErrorAction SilentlyContinue | Measure-Object\\).Count\\)\")",
+      "Bash(git commit -q -m 'design: fix card footer overflow, strengthen signature scale, hero motif *)"
     ]
   }
 }
