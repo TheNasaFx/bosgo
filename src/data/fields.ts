@@ -5,7 +5,7 @@ import type { Field } from "./types";
 export const fields: Field[] = [
   {
     id: "it",
-    slug: "medeellийн-tehnologi",
+    slug: "medeelliin-tehnologi",
     name: "Мэдээллийн технологи",
     icon: "Cpu",
     description:

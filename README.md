@@ -1,36 +1,117 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Босго — Student Portal
 
-## Getting Started
+ЭЕШ-ийн дараа Монголын 12-р ангийн сурагчдад их сургуулиа ухаалгаар сонгоход
+туслах **үнэгүй, хурдан, гар утсанд ээлтэй** заавар. Бүх агуулга монгол хэл дээр.
 
-First, run the development server:
+- **Оноогоо шалгах** — ЭЕШ-ийн оноогоо оруулаад тэнцэх боломжтой мэргэжлүүдээ хараарай.
+- **Их сургуулиуд** — 24 сургуулийг төрөл, аймаг, чиглэлээр шүүж, харьцуулна.
+- **Мэргэжлийн чиглэл, орон нутаг, гадаадад суралцах, гарын авлага** — нэг дороос.
+
+> ⚠️ **Анхаар:** Босго оноо, төлбөр, элсэлтийн шаардлага жил бүр өөрчлөгддөг.
+> Сайт дахь ихэнх тоо нь **баталгаажаагүй жишиг утга** (`verified: false`).
+> Эцсийн шийдвэрээ [eec.mn](https://www.eec.mn) болон сургуулийн албан ёсны
+> журмаар баталгаажуулаарай. Шалгах зүйлсийн жагсаалт: [`DATA_TODO.md`](./DATA_TODO.md).
+
+## Технологи
+
+- **Next.js 16** (App Router) + **TypeScript** (`strict`)
+- **Tailwind CSS v4** (дизайн токенууд `src/app/globals.css` дотор)
+- **100% статик** (`output: "export"`) — сервер, өгөгдлийн сан, орчны нууц түлхүүр шаардахгүй
+- Хайлт: **Fuse.js** · Дүрс: **lucide-react** · Фонт: Unbounded / Onest / IBM Plex Mono (кирилл Ө/Ү бүрэн)
+
+## Хөгжүүлэлт
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install        # хамаарлууд суулгах
+npm run dev        # хөгжүүлэлтийн сервер (http://localhost:3000)
+npm run build      # статик сайт үүсгэх → out/ хавтас
+npm run typecheck  # TypeScript шалгах
+npm run lint       # ESLint шалгах
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Өгөгдөл засварлах («өгөгдлийн сан»)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Бүх агуулга `src/data/` доторх **типтэй файлууд** дотор байна. Техникийн бус хүн ч
+нэг талбар засаад шинэчилж болно.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Файл | Агуулга |
+|---|---|
+| `universities.ts` | Их сургуулиуд, мэргэжил, **босго оноо**, төлбөр, давуу/сул тал |
+| `fields.ts` | 12 мэргэжлийн чиглэл, ажлын зах зээлийн төлөв |
+| `scholarships.ts` | Гадаад тэтгэлгүүд |
+| `faq.ts`, `guide.ts` | Гарын авлага, түгээмэл асуултууд, бэлтгэлийн зураглал |
+| `config.ts` | **ЭЕШ-ийн огноо**, сайтын мэдээлэл, шинэчилсэн огноо |
 
-## Learn More
+### Босго оноо засах
 
-To learn more about Next.js, take a look at the following resources:
+`src/data/universities.ts` дотор тухайн мэргэжлийг олоод `minScore`-ыг засна:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```ts
+{
+  id: "muis-cs",
+  name: "Программ хангамж",
+  thresholdOptions: [
+    { subject: "Математик", minScore: 650 }, // ← энэ тоог засна
+    { subject: "Физик", minScore: 620 },
+  ],
+  // ...
+}
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `thresholdOptions` — **аль нэгийг** хангахад тэнцэнэ (Математик **ЭСВЭЛ** Физик).
+- `requiredAll` — **хоёуланг нэг зэрэг** хангах ёстой (жишээ: анагаах — Биологи **БА** Хими).
 
-## Deploy on Vercel
+### Мэдээллийг «баталгаажсан» болгох
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Тухайн сургууль/мэргэжлийн мэдээллийг албан эх сурвалжтай тулгаж шалгасны дараа:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```ts
+{
+  // ...
+  verified: true,                 // false → true болгоно
+  lastVerified: "2026-06-12",     // шалгасан огноо (ISO)
+  sourceUrl: "https://num.edu.mn/...", // шалгасан хуудасны хаяг
+}
+```
+
+Дараа нь [`DATA_TODO.md`](./DATA_TODO.md)-аас тухайн мөрийг устгана. UI дээрх
+«Баталгаажуулаагүй» тэмдэг автоматаар арилна.
+
+### ЭЕШ-ийн countdown огноо солих
+
+`src/data/config.ts` доторх `examDateISO`-г засна:
+
+```ts
+examDateISO: "2026-06-22T09:00:00+08:00", // Улаанбаатарын цагаар
+```
+
+## Vercel дээр үнэгүй deploy хийх
+
+1. GitHub дээр repo үүсгээд кодоо push хий:
+   ```bash
+   git remote add origin https://github.com/<хэрэглэгч>/<repo>.git
+   git push -u origin main
+   ```
+2. [vercel.com](https://vercel.com) → GitHub-аар нэвтэр → **Add New → Project** → repo-гоо сонго.
+3. Framework нь **Next.js** гэж автоматаар танина — юу ч өөрчлөхгүй **Deploy** дар.
+4. 1–2 минутын дараа `your-app.vercel.app` хаягтай болно. `main` руу push хийх бүрд автоматаар шинэчлэгдэнэ.
+5. Deploy хийсний дараа жинхэнэ хаягаа `src/data/config.ts` доторх `site.url`-д бичээрэй (sitemap, OG зурагт ашиглагдана).
+
+> Энэ нь статик сайт тул аль ч статик хостинг (GitHub Pages, Netlify, Cloudflare Pages)
+> дээр мөн ажиллана: `npm run build` ажиллуулаад `out/` хавтсыг байршуулна.
+
+## Бүтэц
+
+```
+src/
+  app/            # хуудсууд (App Router) + sitemap, robots, icon, OG зураг
+  components/     # UI бүрэлдэхүүн хэсгүүд (layout, ui, university, scores, ...)
+  data/           # «өгөгдлийн сан» — типтэй агуулгын файлууд
+  lib/            # туслах функц (score matcher логик, утилит, хайлт)
+```
+
+## Лиценз ба анхааруулга
+
+Энэ сайт нь **зөвхөн лавлах зориулалттай**. Албан ёсны эцсийн мэдээллийг үргэлж
+[eec.mn](https://www.eec.mn), [burtgel.eec.mn](https://burtgel.eec.mn) болон тухайн
+сургуулийн вэбсайтаас шалгаарай.

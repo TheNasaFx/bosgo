@@ -75,3 +75,29 @@ export function universitiesByAimag(): Array<{ aimag: string; universities: Univ
     universities: universities.filter((u) => u.aimag === aimag),
   }));
 }
+
+/** All threshold scores referenced by a major (ANY options + requiredAll). */
+function majorScores(major: Major): number[] {
+  const out = major.thresholdOptions.map((o) => o.minScore);
+  if (major.requiredAll) out.push(...major.requiredAll.map((o) => o.minScore));
+  return out;
+}
+
+/** The single threshold to mark on a scale: binding (max) for requiredAll,
+ *  easiest (min) for ANY-of options. */
+export function majorMarkerThreshold(major: Major): number | null {
+  if (major.requiredAll && major.requiredAll.length > 0) {
+    return Math.max(...major.requiredAll.map((o) => o.minScore));
+  }
+  if (major.thresholdOptions.length > 0) {
+    return Math.min(...major.thresholdOptions.map((o) => o.minScore));
+  }
+  return null;
+}
+
+/** Min–max band of all thresholds across a university's majors. */
+export function thresholdBand(u: University): { min: number; max: number } | null {
+  const scores = u.majors.flatMap(majorScores);
+  if (scores.length === 0) return null;
+  return { min: Math.min(...scores), max: Math.max(...scores) };
+}

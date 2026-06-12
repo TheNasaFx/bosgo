@@ -7,7 +7,9 @@ import { Search, X } from "lucide-react";
 import { searchDocs } from "@/lib/search";
 import { Badge } from "@/components/ui/Badge";
 
-export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () => void }) {
+// Rendered only while open (mounted by the caller), so query state resets each
+// time it opens and there is no open/closed state to sync inside an effect.
+export function SearchOverlay({ onClose }: { onClose: () => void }) {
   const [q, setQ] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -30,28 +32,22 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
     return fuse.search(term).slice(0, 14).map((r) => r.item);
   }, [q, fuse]);
 
+  // Focus the field and lock body scroll while open; restore on unmount.
   useEffect(() => {
-    if (open) {
-      inputRef.current?.focus();
-      document.body.style.overflow = "hidden";
-    } else {
-      setQ("");
-      document.body.style.overflow = "";
-    }
+    inputRef.current?.focus();
+    document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = "";
     };
-  }, [open]);
+  }, []);
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       if (e.key === "Escape") onClose();
     }
-    if (open) document.addEventListener("keydown", onKey);
+    document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [open, onClose]);
-
-  if (!open) return null;
+  }, [onClose]);
 
   return (
     <div className="fixed inset-0 z-50">

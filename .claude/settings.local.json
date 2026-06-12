@@ -10,7 +10,22 @@
       "PowerShell(robocopy sp-scaffold . /E /MOVE /NFL /NDL /NJH /NJS /NC /NS | Out-Null; if \\($LASTEXITCODE -lt 8\\) { \"move ok \\($LASTEXITCODE\\)\" } else { \"FAIL \\($LASTEXITCODE\\)\" }; if \\(Test-Path sp-scaffold\\) { Remove-Item sp-scaffold -Recurse -Force }; Get-ChildItem -Force | Select-Object Name | Format-Table -HideTableHeaders)",
       "Bash(git config *)",
       "Bash(git add *)",
-      "Bash(git commit -q -m 'PHASE 1–2: foundation, design system, layout shell, data layer *)"
+      "Bash(git commit -q -m 'PHASE 1–2: foundation, design system, layout shell, data layer *)",
+      "PowerShell(Remove-Item \"src\\\\app\\\\favicon.ico\" -Force; \"favicon removed: $\\(-not \\(Test-Path 'src\\\\app\\\\favicon.ico'\\)\\)\")",
+      "Bash(npx eslint *)",
+      "Bash(grep -vE \"^\\\\*|cascading|Effects|Update|Subscribe|^Calling|recommended|^$\")",
+      "Bash(npx next *)",
+      "Bash(echo \"dev started, pid $!\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3137/)",
+      "Bash(curl -s http://localhost:3137/universities/)",
+      "Read(//tmp/**)",
+      "Bash(curl -s -o /dev/null -w \"/ status=%{http_code}\\\\n\" http://localhost:3137/)",
+      "Bash(curl -s -o /dev/null -w \"/scores status=%{http_code}\\\\n\" http://localhost:3137/scores/)",
+      "Bash(curl -s -o /dev/null -w \"/universities/muis status=%{http_code}\\\\n\" http://localhost:3137/universities/muis/)",
+      "Bash(curl -s http://localhost:3137/)",
+      "Bash(curl -s http://localhost:3137/scores/)",
+      "PowerShell(Get-Process node -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue; Start-Sleep -Seconds 1; \"node processes after stop: $\\(\\(Get-Process node -ErrorAction SilentlyContinue | Measure-Object\\).Count\\)\")",
+      "Bash(git commit -q -m 'PHASE 3-5: all pages, score matcher, SEO, README *)"
     ]
   }
 }
